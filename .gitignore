@@ -1,0 +1,74 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+build/
+out/
+
+# Cache and temporary files
+cache/
+*.log
+*.tmp
+
+# Video files - all formats
+*.mp4
+*.webm
+*.avi
+*.mov
+*.mkv
+*.flv
+*.wmv
+*.m4v
+
+# Audio files
+*.wav
+
+# Wav2Lip and TTS models (large files)
+Wav2Lip/
+tts_models/
+assets/model/
+
+# Python models
+*.pth
+*.ckpt
+*.pb
+*.h5
+
+# Data files (user-specific)
+data/videos/
+data/characters.json
+data/reminders.json
+data/worklog.json
+
+# Keep example data structure
+!data/videos/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.local
+
+# Electron build artifacts
+*.exe
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.snap
+
+# API keys (security)
+config.json
+ai-cache.json
