@@ -1259,3 +1259,16 @@ async function showHolographicReminder(data) {
   }
 }
 
+// Listen for overlay close event (when user clicks on character)
+window.electronAPI.onOverlayClosed(() => {
+  console.log('Overlay closed by user click');
+  if (currentPreviewId) {
+    // Reset the preview button
+    const cards = document.querySelectorAll(`[data-reminder-id="${currentPreviewId}"]`);
+    cards.forEach(card => {
+      const btn = card.querySelector('.btn-preview-reminder');
+      if (btn) btn.innerHTML = '👁️ PREVIEW';
+    });
+    currentPreviewId = null;
+  }
+});

@@ -106,8 +106,18 @@
     // Add click handler to canvas to close overlay
     document.addEventListener('DOMContentLoaded', () => {
       const canvas = document.getElementById('chromaCanvas');
+      const overlay = document.getElementById('holographicOverlay');
+      const video = document.getElementById('holographicVideo');
+      
+      // Click handler for canvas
       canvas.addEventListener('click', () => {
         console.log('Canvas clicked, hiding overlay');
+        hideOverlay();
+      });
+      
+      // Click handler for overlay container (catches clicks anywhere)
+      overlay.addEventListener('click', () => {
+        console.log('Overlay clicked, hiding overlay');
         hideOverlay();
       });
     });
@@ -120,7 +130,24 @@
     
     // Listen for hide command
     window.electronAPI.onHideReminder(() => {
-      hideOverlay();
+      console.log('Hide reminder command received');
+      const overlay = document.getElementById('holographicOverlay');
+      const video = document.getElementById('holographicVideo');
+      const audio = document.getElementById('reminderAudio');
+      
+      // Stop animation frame
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+      }
+      
+      overlay.classList.remove('show');
+      video.pause();
+      video.currentTime = 0;
+      audio.pause();
+      audio.currentTime = 0;
+      
+      // Don't call closeOverlay here - we're already being commanded to hide
     });
 
     /**
@@ -198,8 +225,8 @@
       audio.pause();
       audio.currentTime = 0;
       
-      // Hide the overlay window
-      window.api.closeOverlay();
+      // Notify main process to hide the overlay window
+      window.electronAPI.closeOverlay();
     }
     
     /**

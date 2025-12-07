@@ -438,6 +438,10 @@ ipcMain.handle('close-overlay', async (event) => {
       overlayWindow.webContents.send('hide-reminder');
       overlayWindow.hide(); // Hide the overlay window
     }
+    // Notify main window that overlay was closed
+    if (mainWindow) {
+      mainWindow.webContents.send('overlay-closed');
+    }
     return { success: true };
   } catch (error) {
     console.error('Close overlay error:', error);

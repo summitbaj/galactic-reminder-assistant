@@ -43,6 +43,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   onHideReminder: (callback) => {
     ipcRenderer.on('hide-reminder', () => callback());
   },
+  onOverlayClosed: (callback) => {
+    ipcRenderer.on('overlay-closed', () => callback());
+  },
   
   // Character Management
   characterGetAll: () => ipcRenderer.invoke('character-get-all'),
